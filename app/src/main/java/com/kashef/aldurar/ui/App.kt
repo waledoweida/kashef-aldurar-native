@@ -277,13 +277,13 @@ fun PrayerScreen(store: SettingsStore, onBack: () -> Unit) {
         Spacer(modifier = Modifier.height(10.dp))
         Text("مذهب العصر: " + if (store.asrHanafi) "حنفي" else "الجمهور", fontSize = 14.sp)
         Spacer(modifier = Modifier.height(6.dp))
-        Button(onClick = { store.setAsrHanafi(!store.asrHanafi) }) { Text("تبديل مذهب العصر") }
+        Button(onClick = { store.applyAsrHanafi(!store.asrHanafi) }) { Text("تبديل مذهب العصر") }
     }
     SectionCard {
         Text("الأذان", fontSize = 16.sp, fontWeight = FontWeight.Bold)
         Text("تشغيل الأذان وقت الصلاة", fontSize = 13.sp, color = KashefInkSoft)
         Spacer(modifier = Modifier.height(8.dp))
-        Button(onClick = { store.setAdhanEnabled(!store.adhanEnabled) }) {
+        Button(onClick = { store.applyAdhanEnabled(!store.adhanEnabled) }) {
             Text(if (store.adhanEnabled) "الأذان مفعّل — اضغط للإيقاف" else "الأذان متوقف — اضغط للتشغيل")
         }
     }
