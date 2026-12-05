@@ -630,3 +630,34 @@ fun MoreScreen(store: SettingsStore, onOpen: (String) -> Unit) {
         }
     }
 }
+
+@Composable
+fun LockScreen(message: String, imageUrl: String) {
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(KashefHeaderBrush),
+        contentAlignment = Alignment.Center
+    ) {
+        Column(
+            horizontalAlignment = Alignment.CenterHorizontally,
+            modifier = Modifier.padding(28.dp)
+        ) {
+            LogoMark(96.dp)
+            Spacer(Modifier.height(20.dp))
+            Text(
+                if (message.isBlank()) "التطبيق متوقف مؤقتًا" else message,
+                style = MaterialTheme.typography.titleLarge,
+                color = Color.White,
+                textAlign = TextAlign.Center
+            )
+            Spacer(Modifier.height(10.dp))
+            Text(
+                if (imageUrl.isBlank()) "هيفتح تاني لما المالك يفعّله." else imageUrl,
+                style = MaterialTheme.typography.labelSmall,
+                color = KashefGoldLight,
+                textAlign = TextAlign.Center
+            )
+        }
+    }
+}
