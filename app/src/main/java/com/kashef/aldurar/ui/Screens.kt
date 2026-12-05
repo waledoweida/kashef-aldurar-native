@@ -332,11 +332,19 @@ fun QuranScreen(store: SettingsStore, onBack: () -> Unit) {
     val current = opened
     if (current != null) {
         LazyColumn(modifier = Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = 24.dp)) {
-            item { KashefTopBar(title = current.name, subtitle = "${current.count} آية — ${current.type}", onBack = { opened = null }) }
+            item { KashefTopBar(title = current.name, subtitle = "${current.count} آية — ${arabicType(current.type)}", onBack = { opened = null }) }
             itemsIndexed(current.ayahs) { index, ayah ->
                 Column(modifier = Modifier.padding(horizontal = 18.dp, vertical = 6.dp)) {
                     AppCard {
-                        Text(ayah, style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurface)
+                        Text(
+                            ayah,
+                            style = MaterialTheme.typography.bodyLarge.copy(
+                                fontFamily = AmiriFont,
+                                fontSize = 22.sp,
+                                lineHeight = 46.sp
+                            ),
+                            color = MaterialTheme.colorScheme.onSurface
+                        )
                         Spacer(Modifier.height(6.dp))
                         Text(
                             "آية ${index + 1}",
@@ -384,7 +392,7 @@ fun QuranScreen(store: SettingsStore, onBack: () -> Unit) {
                         Column(Modifier.weight(1f)) {
                             Text(surah.name, style = MaterialTheme.typography.titleMedium)
                             Text(
-                                "${surah.count} آية — ${surah.type}",
+                                "${surah.count} آية — ${arabicType(surah.type)}",
                                 style = MaterialTheme.typography.labelSmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
@@ -661,3 +669,6 @@ fun LockScreen(message: String, imageUrl: String) {
         }
     }
 }
+
+fun arabicType(type: String): String =
+    if (type.contains("Mecc", ignoreCase = true)) "مكية" else "مدنية"
