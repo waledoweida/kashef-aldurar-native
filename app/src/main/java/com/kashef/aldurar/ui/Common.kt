@@ -50,7 +50,7 @@ val KashefHeaderBrush = Brush.verticalGradient(listOf(KashefGreenLight, KashefGr
 @Composable
 fun LogoMark(size: Dp = 56.dp) {
     Image(
-        painter = painterResource(R.mipmap.ic_launcher),
+        painter = painterResource(R.drawable.ic_launcher_logo),
         contentDescription = null,
         modifier = Modifier.size(size).clip(RoundedCornerShape(size * 0.26f))
     )
