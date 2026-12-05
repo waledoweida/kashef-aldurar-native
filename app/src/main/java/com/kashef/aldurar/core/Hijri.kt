@@ -10,17 +10,17 @@ object Hijri {
 
     /** Approximate Hijri date (arithmetic conversion; the real date can differ by a day). */
     fun fromGregorian(year: Int, month: Int, day: Int): Triple<Int, Int, Int> {
-        val jd = floor(PrayerCalc.julianDay(year, month, day) + 0.5).toLong()
-        var l = jd - 1948440 + 10632
-        val n = (l - 1) / 10631
-        l = l - 10631 * n + 354
-        val j = floor((10985.0 - l) / 5316) * floor((50.0 * l) / 17719) +
-            floor(l / 5670.0) * floor((43.0 * l) / 15238)
-        l = l - floor((30 - j) / 15) * floor((17719 * j) / 50) -
-            floor(j / 16.0) * floor((15238 * j) / 43) + 29
-        val m = floor((24.0 * l) / 709).toInt()
-        val d = (l - floor((709.0 * m) / 24)).toInt()
-        val y = (30 * n + j - 30).toInt()
+        val jd = floor(PrayerCalc.julianDay(year, month, day) + 0.5)
+        var l = jd - 1948440.0 + 10632.0
+        val n = floor((l - 1.0) / 10631.0)
+        l = l - 10631.0 * n + 354.0
+        val j = floor((10985.0 - l) / 5316.0) * floor((50.0 * l) / 17719.0) +
+            floor(l / 5670.0) * floor((43.0 * l) / 15238.0)
+        l = l - floor((30.0 - j) / 15.0) * floor((17719.0 * j) / 50.0) -
+            floor(j / 16.0) * floor((15238.0 * j) / 43.0) + 29.0
+        val m = floor((24.0 * l) / 709.0).toInt()
+        val d = (l - floor((709.0 * m) / 24.0)).toInt()
+        val y = (30.0 * n + j - 30.0).toInt()
         return Triple(d, m, y)
     }
 
