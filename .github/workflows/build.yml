@@ -37,6 +37,8 @@ jobs:
           python3 -m fontTools.varLib.instancer /tmp/cairo.ttf wght=700 slnt=0 -o /tmp/cairo-bold.ttf
           python3 -m fontTools.subset /tmp/cairo-reg.ttf --unicodes="U+0020-007E,U+0600-06FF,U+FB50-FDFF,U+FE70-FEFF,U+2000-206F,U+060C,U+061B,U+061F" --layout-features="*" --output-file=app/src/main/res/font/cairo_regular.ttf
           python3 -m fontTools.subset /tmp/cairo-bold.ttf --unicodes="U+0020-007E,U+0600-06FF,U+FB50-FDFF,U+FE70-FEFF,U+2000-206F,U+060C,U+061B,U+061F" --layout-features="*" --output-file=app/src/main/res/font/cairo_bold.ttf
+          curl -sSL -o /tmp/amiri.ttf "https://github.com/google/fonts/raw/main/ofl/amiri/Amiri-Regular.ttf"
+          python3 -m fontTools.subset /tmp/amiri.ttf --unicodes="U+0020-007E,U+0600-06FF,U+FB50-FDFF,U+FE70-FEFF,U+2000-206F,U+060C,U+061B,U+061F" --layout-features="*" --output-file=app/src/main/res/font/amiri_regular.ttf
           ls -l app/src/main/res/font
 
       - name: Unit tests
