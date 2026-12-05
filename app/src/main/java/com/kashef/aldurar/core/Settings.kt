@@ -154,7 +154,7 @@ class SettingsStore private constructor(context: Context) {
         prefs.edit().putBoolean(KEY_GPS, false).apply()
     }
 
-    fun setThemeMode(mode: Int) {
+    fun applyThemeMode(mode: Int) {
         themeMode = mode
         prefs.edit().putInt(KEY_THEME, mode).apply()
     }
