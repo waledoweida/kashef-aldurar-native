@@ -25,10 +25,18 @@ class ZakatTest {
     }
 
     @Test
-    fun debtsAreSubtracted() {
+    fun debtsAreSubtractedBeforeNisab() {
+        val result = ZakatCalc.compute(ZakatInput(cash = 400000.0, debts = 50000.0, goldPrice = 4000.0))
+        assertEquals(350000.0, result.net, 0.001)
+        assertEquals(8750.0, result.due, 0.001)
+    }
+
+    @Test
+    fun debtsBelowNisabPayNothing() {
         val result = ZakatCalc.compute(ZakatInput(cash = 400000.0, debts = 100000.0, goldPrice = 4000.0))
         assertEquals(300000.0, result.net, 0.001)
-        assertEquals(7500.0, result.due, 0.001)
+        assertFalse(result.reachedNisab)
+        assertEquals(0.0, result.due, 0.001)
     }
 
     @Test
