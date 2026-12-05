@@ -30,12 +30,12 @@ class SettingsStore private constructor(context: Context) {
         prefs.edit().putString(KEY_METHOD, id).apply()
     }
 
-    fun setAsrHanafi(value: Boolean) {
+    fun applyAsrHanafi(value: Boolean) {
         asrHanafi = value
         prefs.edit().putBoolean(KEY_ASR, value).apply()
     }
 
-    fun setAdhanEnabled(value: Boolean) {
+    fun applyAdhanEnabled(value: Boolean) {
         adhanEnabled = value
         prefs.edit().putBoolean(KEY_ADHAN, value).apply()
     }
@@ -45,7 +45,7 @@ class SettingsStore private constructor(context: Context) {
         prefs.edit().putInt(KEY_FORMULA, id).apply()
     }
 
-    fun setDailyGoal(value: Int) {
+    fun applyDailyGoal(value: Int) {
         dailyGoal = value
         prefs.edit().putInt(KEY_GOAL, value).apply()
     }
