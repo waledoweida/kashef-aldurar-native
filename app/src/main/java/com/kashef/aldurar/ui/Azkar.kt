@@ -43,6 +43,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.kashef.aldurar.R
 import com.kashef.aldurar.core.AppData
 import com.kashef.aldurar.core.AzkarSection
@@ -156,7 +157,15 @@ private fun ZikrCard(
             }
         }
         Spacer(Modifier.height(6.dp))
-        Text(zikr.text, style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurface)
+        Text(
+            zikr.text,
+            style = MaterialTheme.typography.bodyLarge.copy(
+                fontFamily = AmiriFont,
+                fontSize = 21.sp,
+                lineHeight = 42.sp
+            ),
+            color = MaterialTheme.colorScheme.onSurface
+        )
         if (zikr.from.isNotBlank()) {
             Spacer(Modifier.height(6.dp))
             Text(
@@ -179,7 +188,7 @@ private fun ZikrCard(
                 colors = ButtonDefaults.buttonColors(containerColor = KashefGreen, contentColor = Color.White),
                 shape = RoundedCornerShape(16.dp)
             ) {
-                Text("سبّح  $count / ${zikr.repeat}", fontWeight = FontWeight.Bold)
+                Text("سبّح — $count من ${zikr.repeat}", fontWeight = FontWeight.Bold)
             }
             Spacer(Modifier.width(10.dp))
             IconButton(onClick = onReset) {
