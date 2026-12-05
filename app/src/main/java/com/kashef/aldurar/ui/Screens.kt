@@ -600,7 +600,7 @@ fun MoreScreen(store: SettingsStore, onOpen: (String) -> Unit) {
                         listOf("تلقائي" to 0, "فاتح" to 1, "داكن" to 2).forEach { (label, mode) ->
                             FilterChip(
                                 selected = store.themeMode == mode,
-                                onClick = { store.setThemeMode(mode) },
+                                onClick = { store.applyThemeMode(mode) },
                                 label = { Text(label, fontSize = 12.sp) }
                             )
                         }
