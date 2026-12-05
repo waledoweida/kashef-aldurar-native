@@ -16,8 +16,23 @@ class SettingsStore private constructor(context: Context) {
     var formulaId by mutableStateOf(prefs.getInt(KEY_FORMULA, 1))
     var dailyGoal by mutableStateOf(prefs.getInt(KEY_GOAL, 100))
     var totalSalawat by mutableStateOf(prefs.getLong(KEY_TOTAL, 0L))
+    var useGps by mutableStateOf(prefs.getBoolean(KEY_GPS, true))
+    var gpsLat by mutableStateOf(prefs.getFloat(KEY_LAT, 0f).toDouble())
+    var gpsLng by mutableStateOf(prefs.getFloat(KEY_LNG, 0f).toDouble())
+    var gpsPlace by mutableStateOf(prefs.getString(KEY_PLACE, "") ?: "")
+    var themeMode by mutableStateOf(prefs.getInt(KEY_THEME, 0))
+    var favorites by mutableStateOf(prefs.getStringSet(KEY_FAV, emptySet()) ?: emptySet())
 
     val city: City get() = CITIES.firstOrNull { it.id == cityId } ?: CITIES.first()
+
+    val hasGpsFix: Boolean get() = gpsLat != 0.0 && gpsLng != 0.0
+
+    val activeCity: City
+        get() = if (useGps && hasGpsFix) {
+            LocationHelper.gpsCity(gpsLat, gpsLng, gpsPlace)
+        } else {
+            city
+        }
     val method: Method get() = METHODS.firstOrNull { it.id == methodId } ?: METHODS.first()
 
     fun setCity(id: String) {
@@ -100,6 +115,12 @@ class SettingsStore private constructor(context: Context) {
         private const val KEY_TOTAL = "total_salawat"
         private const val KEY_TODAY = "today_salawat"
         private const val KEY_TODAY_KEY = "today_key"
+        private const val KEY_GPS = "gps_enabled"
+        private const val KEY_LAT = "gps_lat"
+        private const val KEY_LNG = "gps_lng"
+        private const val KEY_PLACE = "gps_place"
+        private const val KEY_THEME = "theme_mode"
+        private const val KEY_FAV = "favorites"
 
         @Volatile
         private var instance: SettingsStore? = null
@@ -108,5 +129,42 @@ class SettingsStore private constructor(context: Context) {
             instance ?: synchronized(this) {
                 instance ?: SettingsStore(context).also { instance = it }
             }
+    }
+
+    fun saveGpsFix(lat: Double, lng: Double, place: String) {
+        gpsLat = lat
+        gpsLng = lng
+        gpsPlace = place
+        useGps = true
+        prefs.edit()
+            .putFloat(KEY_LAT, lat.toFloat())
+            .putFloat(KEY_LNG, lng.toFloat())
+            .putString(KEY_PLACE, place)
+            .putBoolean(KEY_GPS, true)
+            .apply()
+    }
+
+    fun enableGps() {
+        useGps = true
+        prefs.edit().putBoolean(KEY_GPS, true).apply()
+    }
+
+    fun disableGps() {
+        useGps = false
+        prefs.edit().putBoolean(KEY_GPS, false).apply()
+    }
+
+    fun setThemeMode(mode: Int) {
+        themeMode = mode
+        prefs.edit().putInt(KEY_THEME, mode).apply()
+    }
+
+    fun isFavorite(key: String): Boolean = favorites.contains(key)
+
+    fun toggleFavorite(key: String) {
+        val next = favorites.toMutableSet()
+        if (!next.add(key)) next.remove(key)
+        favorites = next
+        prefs.edit().putStringSet(KEY_FAV, next).apply()
     }
 }
