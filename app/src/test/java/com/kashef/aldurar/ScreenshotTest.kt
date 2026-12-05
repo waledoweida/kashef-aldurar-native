@@ -41,7 +41,12 @@ class ScreenshotTest {
         compose.setContent {
             KashefTheme(dark = dark) {
                 CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
-                    content()
+                    androidx.compose.material3.Surface(
+                        modifier = androidx.compose.ui.Modifier.fillMaxSize(),
+                        color = androidx.compose.material3.MaterialTheme.colorScheme.background
+                    ) {
+                        content()
+                    }
                 }
             }
         }
