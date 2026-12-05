@@ -28,6 +28,10 @@ val CairoFont = FontFamily(
     Font(R.font.cairo_bold, FontWeight.Bold)
 )
 
+val AmiriFont = FontFamily(
+    Font(R.font.amiri_regular, FontWeight.Normal)
+)
+
 private val KashefTypography = Typography(
     displaySmall = TextStyle(fontFamily = CairoFont, fontWeight = FontWeight.Bold, fontSize = 30.sp, lineHeight = 42.sp),
     headlineMedium = TextStyle(fontFamily = CairoFont, fontWeight = FontWeight.Bold, fontSize = 24.sp, lineHeight = 34.sp),
