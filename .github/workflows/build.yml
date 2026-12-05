@@ -40,7 +40,7 @@ jobs:
           ls -l app/src/main/res/font
 
       - name: Unit tests
-        run: gradle test --no-daemon --stacktrace
+        run: gradle testDebugUnitTest --no-daemon --stacktrace
 
       - name: Build debug APK
         run: gradle assembleDebug --no-daemon --stacktrace
