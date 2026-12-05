@@ -28,6 +28,17 @@ jobs:
           echo "ANDROID_HOME=/usr/local/lib/android/sdk" >> "$GITHUB_ENV"
           echo "ANDROID_SDK_ROOT=/usr/local/lib/android/sdk" >> "$GITHUB_ENV"
 
+      - name: Fetch Cairo font (SIL OFL)
+        run: |
+          pip install --quiet fonttools
+          curl -sSL -o /tmp/cairo.ttf "https://github.com/google/fonts/raw/main/ofl/cairo/Cairo%5Bslnt%2Cwght%5D.ttf"
+          mkdir -p app/src/main/res/font
+          python3 -m fontTools.varLib.instancer /tmp/cairo.ttf wght=400 slnt=0 -o /tmp/cairo-reg.ttf
+          python3 -m fontTools.varLib.instancer /tmp/cairo.ttf wght=700 slnt=0 -o /tmp/cairo-bold.ttf
+          python3 -m fontTools.subset /tmp/cairo-reg.ttf --unicodes="U+0020-007E,U+0600-06FF,U+FB50-FDFF,U+FE70-FEFF,U+2000-206F,U+060C,U+061B,U+061F" --layout-features="*" --output-file=app/src/main/res/font/cairo_regular.ttf
+          python3 -m fontTools.subset /tmp/cairo-bold.ttf --unicodes="U+0020-007E,U+0600-06FF,U+FB50-FDFF,U+FE70-FEFF,U+2000-206F,U+060C,U+061B,U+061F" --layout-features="*" --output-file=app/src/main/res/font/cairo_bold.ttf
+          ls -l app/src/main/res/font
+
       - name: Unit tests
         run: gradle test --no-daemon --stacktrace
 
